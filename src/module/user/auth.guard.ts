@@ -20,7 +20,9 @@ export class AuthGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
     const token = this.extractTokenFromHeader(request);
     if (!token) {
-      throw new UnauthorizedException();
+      throw new UnauthorizedException(
+        'Bạn chưa gửi token hoặc token không hợp lệ',
+      );
     }
     try {
       const payload = await this.jwtService.verifyAsync(token, {
@@ -28,7 +30,7 @@ export class AuthGuard implements CanActivate {
       });
       request['user'] = payload;
     } catch {
-      throw new UnauthorizedException();
+      throw new UnauthorizedException('Token không hợp lệ hoặc đã hết hạn');
     }
     return true;
   }

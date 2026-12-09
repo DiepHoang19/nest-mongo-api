@@ -5,22 +5,28 @@ import { Document } from 'mongoose';
 @Schema({ timestamps: true })
 export class User extends Document {
   @Prop({ required: true })
-  full_name: string;
+  full_name!: string;
 
-  @Prop()
-  password: string;
+  @Prop({ required: true })
+  password!: string;
 
-  @Prop({ unique: true })
-  email: string;
+  @Prop({ unique: true, required: true })
+  email!: string;
 
-  @Prop()
-  phone_number: string;
+  @Prop({ unique: true, required: true })
+  phone_number!: string;
 
-  @Prop()
-  role: string;
+  @Prop({ required: true })
+  role!: string;
 
-  @Prop({ default: false })
-  is_deleted: boolean;
+  @Prop({ type: Date, default: Date.now })
+  updated_at!: Date;
+
+  @Prop({ type: Date })
+  deleted_at!: Date;
+
+  @Prop({ type: Date, default: Date.now })
+  created_at!: Date;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

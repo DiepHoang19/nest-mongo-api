@@ -11,15 +11,11 @@ import {
 import { UserService } from './user.service';
 import { AuthGuard } from './auth.guard';
 
-export class DeleteManyUserDto {
-  user_id: { id: string }[];
-}
-
 @Controller('user')
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
-  @Post('/create')
+  @Post('')
   create(@Body() body: { full_name: string; email: string; password: string }) {
     const payload = {
       full_name: body.full_name,
@@ -38,27 +34,27 @@ export class UserController {
     return this.userService.login(payload);
   }
 
-  // @UseGuards(AuthGuard)
-  @Get('/list')
-  findAll() {
-    return this.userService.findAll();
+  @UseGuards(AuthGuard)
+  @Get('')
+  findAll(@Query() query: { page: number; limit: number; keyword?: string }) {
+    return this.userService.findAll(query);
   }
 
   @UseGuards(AuthGuard)
-  @Get('/detail')
-  findOneUser(@Query('user_id') user_id: string) {
-    return this.userService.findOneUser(user_id);
+  @Get(':id')
+  findOneUser(@Param('id') id: string) {
+    return this.userService.findOneUser(id);
   }
 
   @UseGuards(AuthGuard)
-  @Delete('/delete/:id')
-  async deleteUser(@Param('id') id: string): Promise<any> {
+  @Delete('/:id')
+  async deleteUser(@Param('id') id: string) {
     return this.userService.deleteUserWhereId(id);
   }
 
   @UseGuards(AuthGuard)
-  @Delete('/delete/many')
-  async deleteManyUsers(@Body() dto: DeleteManyUserDto): Promise<any> {
-    return this.userService.deleteUserWhereManyUser(dto.user_id);
+  @Delete('/bulk-delete')
+  async deleteManyUsers(@Body() dto: { id: string }[]): Promise<any> {
+    return this.userService.deleteUserWhereManyUser(dto.map((item) => item.id));
   }
 }
