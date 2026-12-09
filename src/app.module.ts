@@ -8,6 +8,7 @@ import { UserModule } from './module/user/user.module';
 import { ProductModule } from './module/products/products.module';
 import { GoogleAuthModule } from './module/auth/google-auth.module';
 import { UploadController } from './module/upload/upload.controller';
+import { CategoriesModule } from './module/categories/categories.module';
 
 @Module({
   imports: [
@@ -42,6 +43,7 @@ import { UploadController } from './module/upload/upload.controller';
     UserModule,
     ProductModule,
     GoogleAuthModule,
+    CategoriesModule,
   ],
   controllers: [AppController, UploadController],
   providers: [AppService],

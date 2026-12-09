@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-
+import { Date, Document } from 'mongoose';
 @Schema({ timestamps: true })
 export class Categories extends Document {
   @Prop({ required: true })
